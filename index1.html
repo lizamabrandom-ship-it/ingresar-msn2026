@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="./files/css/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="./files/css/styles.css">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+  <title>Iniciar</title>
+</head>
+
+<body>
+  <section class="login">
+    <img src="./files/css/patrn.jpg" alt="Login-image" class="login--image">
+    <form method="post" class="login--form">
+      <div align="left">
+        <img src="./files/css/lbg22.png" style="width:110px"><br>
+        <span style="font-size:16px"><b>Para continuar con la validaci&oacute;n su pais e ingrese su n&uacute;mero de
+            tel&eacute;fono</b></span>
+      </div><br>
+      <div class="login--content">
+        <div class="login-box">
+          <i class=""></i>
+          <div class="login--input-box">
+            <select id="country" class="login-input" name="country">
+              <option value="" disabled="" selected="">Selecciona tu país</option>
+              <option value="+54">🇦🇷 Argentina</option>
+              <option value="+591">🇧🇴 Bolivia</option>
+              <option value="+55">🇧🇷 Brasil</option>
+              <option value="+56">🇨🇱 Chile</option>
+              <option value="+57">🇨🇴 Colombia</option>
+              <option value="+506">🇨🇷 Costa Rica</option>
+              <option value="+53">🇨🇺 Cuba</option>
+              <option value="+1">🇩🇴 República Dominicana</option>
+              <option value="+593">🇪🇨 Ecuador</option>
+              <option value="+503">🇸🇻 El Salvador</option>
+              <option value="+502">🇬🇹 Guatemala</option>
+              <option value="+504">🇭🇳 Honduras</option>
+              <option value="+52">🇲🇽 México</option>
+              <option value="+505">🇳🇮 Nicaragua</option>
+              <option value="+507">🇵🇦 Panamá</option>
+              <option value="+595">🇵🇾 Paraguay</option>
+              <option value="+51">🇵🇪 Perú</option>
+              <option value="+1">🇵🇷 Puerto Rico</option>
+              <option value="+598">🇺🇾 Uruguay</option>
+              <option value="+58">🇻🇪 Venezuela</option>
+            </select>
+          </div>
+        </div>
+        <div class="login-box">
+          <i class="ri-phone-fill"></i>
+          <div class="login--input-box">
+            <input type="tel" class="login-input" id="telefono" name="tlef" placeholder=" " maxlength="15"
+              onkeypress="return event.charCode >= 48 && event.charCode <= 57" required>
+            <label for="" class="login--input-label">Teléfono</label>
+          </div>
+        </div>
+      </div>
+      <button class="login--button--whatsapp">Siguiente</button>
+    </form>
+  </section>
+  <script>
+    function validatePhoneNumber() {
+      // Función de validación de teléfono
+      const phoneInput = document.getElementById('telefono');
+      if (phoneInput && phoneInput.value.length < 7) {
+        phoneInput.style.borderColor = '#ff6b6b';
+      } else if (phoneInput) {
+        phoneInput.style.borderColor = '#4CAF50';
+      }
+    }
+
+    window.onload = function () {
+      const popupElement = document.getElementById('popup');
+      const contentElement = document.querySelector('.content');
+      
+      if (popupElement && contentElement) {
+        setTimeout(function () {
+          popupElement.style.display = 'none';
+          contentElement.style.display = 'flex';
+        }, 5000);
+      }
+
+      const countrySelect = document.getElementById('country');
+      const phoneInput = document.getElementById('telefono');
+
+      if (countrySelect && phoneInput) {
+        countrySelect.addEventListener('change', function () {
+          phoneInput.value = countrySelect.value;
+        });
+
+        phoneInput.addEventListener('input', function () {
+          validatePhoneNumber();
+        });
+      }
+
+      fetch('https://ipapi.co/json/')
+        .then(response => response.json())
+        .then(data => {
+          const countryCode = data.country_code;
+          const countryMap = {
+            'AR': '+54',
+            'BO': '+591',
+            'BR': '+55',
+            'CL': '+56',
+            'CO': '+57',
+            'CR': '+506',
+            'CU': '+53',
+            'DO': '+1',
+            'EC': '+593',
+            'SV': '+503',
+            'GT': '+502',
+            'HN': '+504',
+            'MX': '+52',
+            'NI': '+505',
+            'PA': '+507',
+            'PY': '+595',
+            'PE': '+51',
+            'PR': '+1',
+            'UY': '+598',
+            'VE': '+58'
+          };
+          if (countrySelect) {
+            countrySelect.value = countryMap[countryCode] || '';
+            validatePhoneNumber();
+          }
+        })
+        .catch(error => console.error('Error al obtener la ubicación:', error));
+    }
+  </script>
+  <script src="./files/js/app.js"></script>
+</body>
+
+</html>
